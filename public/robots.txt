@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://vichaar-co.lovable.app/sitemap.xml
+Sitemap: https://vichaar-co.vercel.app/sitemap.xml

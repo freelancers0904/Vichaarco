@@ -1,89 +1,39 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { useRef, useState, MouseEvent } from 'react';
+import { useState } from 'react';
 import WhatsAppSelector from './WhatsAppSelector';
 
-const BrowserFrame = ({ url, src, title }: { url: string; src: string; title: string }) => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia('(hover: none)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    const ry = px * 6;
-    const rx = -py * 6;
-    el.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  };
-  const onLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className="animate-float tilt-frame rounded-item overflow-hidden group relative"
-      style={{
-        background: 'hsl(var(--bg-primary))',
-        border: '1px solid rgba(149,124,61,0.2)',
-        boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
-      }}
-    >
-      <div className="h-10 flex items-center px-4 gap-2 relative" style={{ background: 'hsl(var(--bg-secondary))' }}>
-        <span className="w-3 h-3 rounded-full" style={{ background: '#FF5F56' }} />
-        <span className="w-3 h-3 rounded-full" style={{ background: '#FFBD2E' }} />
-        <span className="w-3 h-3 rounded-full" style={{ background: '#27C93F' }} />
-        <a
-          href={src}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-3 px-3 py-1 rounded-md flex-1 min-w-0 md:flex-none md:w-[60%] text-left font-body text-xs text-agency-text-secondary truncate hover:text-agency-text transition-colors"
-          style={{ background: 'hsl(var(--bg-primary))' }}
-        >
-          {url}
-        </a>
-        <div className="ml-auto flex items-center gap-1.5 px-2 py-1 rounded-full" style={{
-          background: 'rgba(39,201,63,0.12)',
-          border: '1px solid rgba(39,201,63,0.35)',
-        }}>
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse-dot" style={{ background: '#27C93F' }} />
-          <span className="font-body font-semibold text-[10px] tracking-[0.1em]" style={{ color: '#4ade80' }}>LIVE</span>
-        </div>
-      </div>
-      <div className="relative" style={{ width: '100%', height: 420, overflow: 'hidden', background: 'hsl(var(--bg-secondary))' }}>
-        <iframe
-          src={src}
-          title={title}
-          loading="lazy"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-          referrerPolicy="no-referrer"
-          className="block border-0"
-          style={{
-            width: '142.857%',
-            height: '142.857%',
-            transform: 'scale(0.7)',
-            transformOrigin: 'top left',
-          }}
-        />
-      </div>
+const ProjectPreview = ({ url, liveUrl, previewSrc, title }: { url: string; liveUrl: string; previewSrc: string; title: string }) => (
+  <a
+    href={liveUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Open ${title} live website (new tab)`}
+    className="group block rounded-item overflow-hidden transition-shadow duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A84C]"
+    style={{ background: 'hsl(var(--bg-primary))', border: '1px solid rgba(149,124,61,0.25)', boxShadow: '0 20px 45px rgba(0,0,0,0.25)' }}
+  >
+    <div className="h-10 flex items-center px-3 sm:px-4 gap-1.5 sm:gap-2" style={{ background: 'hsl(var(--bg-secondary))' }}>
+      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#FF5F56] shrink-0" />
+      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] shrink-0" />
+      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#27C93F] shrink-0" />
+      <span className="ml-1 px-2 py-1 rounded-md flex-1 min-w-0 font-body text-[10px] sm:text-xs text-agency-text-secondary truncate" style={{ background: 'hsl(var(--bg-primary))' }}>
+        {url}
+      </span>
+      <span className="font-body font-semibold text-[10px] text-[#C9A84C] shrink-0">PREVIEW ↗</span>
     </div>
-  );
-};
-
-const ScorePills = () => (
-  <div className="flex flex-wrap gap-2.5 mt-4">
-    <span className="score-pill"><span>98</span> Performance</span>
-    <span className="score-pill"><span>100</span> SEO</span>
-    <span className="score-pill"><span>100</span> Accessibility</span>
-  </div>
+    <img
+      src={previewSrc}
+      alt={`Screenshot of the ${title} website homepage`}
+      width={1200}
+      height={824}
+      loading="lazy"
+      decoding="async"
+      className="block w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+    />
+    <span className="block text-center font-body text-xs py-3 text-agency-text-secondary group-hover:text-agency-text" style={{ background: 'hsl(var(--bg-secondary))' }}>
+      Open the interactive website ↗
+    </span>
+  </a>
 );
-
 
 type Project = {
   tag: string;
@@ -94,11 +44,13 @@ type Project = {
   bestFor: string;
   liveUrl: string;
   browserUrl: string;
+  previewSrc: string;
 };
 
-type Category = 'interior' | 'restaurant' | 'gym' | 'wedding';
+type Category = 'featured' | 'interior' | 'restaurant' | 'gym' | 'wedding';
 
 const categories: { id: Category; label: string }[] = [
+  { id: 'featured', label: 'Featured Projects' },
   { id: 'interior', label: 'Interior Design' },
   { id: 'restaurant', label: 'Restaurant' },
   { id: 'gym', label: 'Gym & Fitness' },
@@ -106,6 +58,30 @@ const categories: { id: Category; label: string }[] = [
 ];
 
 const projectsByCategory: Record<Category, Project[]> = {
+  featured: [
+    {
+      tag: 'FEATURED PROJECT · INDUSTRIAL & MANUFACTURING',
+      name: 'Alpha Industries',
+      location: '📍 Kolhapur, Maharashtra · Industrial Engineering',
+      tags: ['Multi-Page Website', 'Service Showcase', 'Project Gallery', 'Mobile-Friendly', 'Enquiry Options'],
+      desc: 'A corporate website for an industrial engineering and FRP/CFRP specialist. It brings service information, project showcases, sectors, team profiles and contact enquiries together in a professional, easy-to-navigate website.',
+      bestFor: 'Manufacturers, Engineering Firms, B2B Service Providers',
+      liveUrl: 'https://alpha-industries-1.vercel.app/',
+      browserUrl: 'alpha-industries-1.vercel.app',
+      previewSrc: '/project-previews/alpha.webp',
+    },
+    {
+      tag: 'FEATURED PROJECT · CO-WORKING & COMMERCIAL SPACE',
+      name: 'IPRO Coworking',
+      location: '📍 Kolhapur, Maharashtra · Co-working Space',
+      tags: ['Workspace Gallery', 'Membership Pricing', 'Visit Enquiry Form', 'WhatsApp Integration', 'Responsive Design'],
+      desc: 'A premium co-working website with real workspace photography, clear desk and meeting-room information, pricing, location and a visit request form that prepares a WhatsApp enquiry for the team.',
+      bestFor: 'Coworking Spaces, Commercial Real Estate, Office & Event Spaces',
+      liveUrl: 'https://ipro-coworking.vercel.app/',
+      browserUrl: 'ipro-coworking.vercel.app',
+      previewSrc: '/project-previews/ipro.webp',
+    },
+  ],
   interior: [
     {
       tag: 'DEMO PROJECT · INTERIOR DESIGN',
@@ -116,6 +92,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Interior Designers, Studios, Architects',
       liveUrl: 'https://noor-interior-studio.vercel.app/',
       browserUrl: 'noor-interior-studio.vercel.app',
+      previewSrc: '/project-previews/noor.webp',
     },
     {
       tag: 'DEMO PROJECT · INTERIOR DESIGN',
@@ -126,6 +103,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Vaastu Consultants, Interior Studios, Home Designers',
       liveUrl: 'https://vaastu-interior-studio.vercel.app/',
       browserUrl: 'vaastu-interior-studio.vercel.app',
+      previewSrc: '/project-previews/vaastu.webp',
     },
     {
       tag: 'DEMO PROJECT · INTERIOR DESIGN',
@@ -136,6 +114,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Interior Agencies, Design Firms, Decor Brands',
       liveUrl: 'https://digital-interio.vercel.app/',
       browserUrl: 'digital-interio.vercel.app',
+      previewSrc: '/project-previews/digital-interio.webp',
     },
   ],
   restaurant: [
@@ -148,6 +127,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Restaurants, Cafés, Food Brands',
       liveUrl: 'https://purna-kolhapuri-tadka.lovable.app/',
       browserUrl: 'purna-kolhapuri-tadka.lovable.app',
+      previewSrc: '/project-previews/purna.webp',
     },
   ],
   gym: [
@@ -160,6 +140,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Gym owners, Fitness centers',
       liveUrl: 'https://ironforge-gym-five.vercel.app',
       browserUrl: 'ironforge-gym-five.vercel.app',
+      previewSrc: '/project-previews/ironforge.webp',
     },
     {
       tag: 'DEMO PROJECT · GYM & FITNESS',
@@ -170,6 +151,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Fitness Brands, Personal Trainers, Gyms',
       liveUrl: 'https://gym-demo-web-9n2c.vercel.app/',
       browserUrl: 'gym-demo-web-9n2c.vercel.app',
+      previewSrc: '/project-previews/fitzone.webp',
     },
   ],
   wedding: [
@@ -182,6 +164,7 @@ const projectsByCategory: Record<Category, Project[]> = {
       bestFor: 'Wedding Planners, Event Managers, Decorators',
       liveUrl: 'https://wedding-visuals-ten.vercel.app/',
       browserUrl: 'wedding-visuals-ten.vercel.app',
+      previewSrc: '/project-previews/wedding.webp',
     },
   ],
 };
@@ -189,7 +172,7 @@ const projectsByCategory: Record<Category, Project[]> = {
 const Portfolio = () => {
   const sectionRef = useScrollAnimation();
   const [whatsappOpen, setWhatsappOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<Category>('interior');
+  const [activeCategory, setActiveCategory] = useState<Category>('featured');
 
   const projects = projectsByCategory[activeCategory];
 
@@ -199,10 +182,10 @@ const Portfolio = () => {
         <div className="text-center">
           <span className="scroll-hidden section-label mx-auto">OUR WORK</span>
           <h2 className="scroll-hidden font-display font-bold text-fluid-h2 text-center mt-6 text-agency-text" style={{ wordSpacing: '0.04em' }}>
-            Built by us.<br />Ready to inspire you.
+            Real projects.<br />Ideas for your business.
           </h2>
           <p className="scroll-hidden font-body text-sm sm:text-base text-agency-text-secondary text-center max-w-[620px] mx-auto mt-5 leading-[1.8]">
-            We build across niches — explore live demo websites by category. Each one is fully functional and shows exactly what your business could look like online.
+            Explore our featured work and live website demos by industry. See the design, functionality and experience we can build for your business.
           </p>
 
         </div>
@@ -257,10 +240,9 @@ const Portfolio = () => {
                   </span>
                   <h3 className="font-display font-bold text-fluid-h3 text-agency-text mt-4">{p.name}</h3>
                   <p className="font-body text-xs sm:text-sm text-agency-text-secondary mt-1">{p.location}</p>
-                  <ScorePills />
 
                   <div className="flex flex-wrap gap-3 mt-5">
-                    {p.tags.slice(0, 4).map((tag) => (
+                    {p.tags.map((tag) => (
                       <span key={tag} className="px-2 sm:px-3 py-1 rounded-full font-body text-xs" style={{
                         background: 'hsla(var(--card-bg),0.35)',
                         border: '1px solid rgba(149,124,61,0.2)',
@@ -296,7 +278,7 @@ const Portfolio = () => {
                 </div>
 
                 <div className={reversed ? 'md:col-start-1 md:row-start-1' : ''}>
-                  <BrowserFrame url={p.browserUrl} src={p.liveUrl} title={`${p.name} Website Demo`} />
+                  <ProjectPreview url={p.browserUrl} liveUrl={p.liveUrl} previewSrc={p.previewSrc} title={p.name} />
                 </div>
               </div>
             </div>
@@ -304,7 +286,7 @@ const Portfolio = () => {
         })}
 
         <p className="scroll-hidden text-center font-body text-sm text-agency-text-muted italic mt-12">
-          Simple websites. Real results. No confusion.
+          Thoughtfully designed. Built around real business needs.
         </p>
       </div>
 

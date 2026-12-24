@@ -32,7 +32,7 @@ export async function submitContactForm(payload: ContactPayload): Promise<void> 
       }),
     });
     const data = (await res.json()) as { success?: boolean; message?: string };
-    if (!data.success) {
+    if (!res.ok || data.success !== true) {
       throw new Error(data.message || 'Could not send your message. Try WhatsApp or email us directly.');
     }
     return;
@@ -55,14 +55,14 @@ export async function submitContactForm(payload: ContactPayload): Promise<void> 
     }
   );
 
-  let data: { success?: boolean; message?: string; error?: string } = {};
+  let data: { success?: boolean | string; message?: string; error?: string } = {};
   try {
     data = (await res.json()) as typeof data;
   } catch {
     /* FormSubmit sometimes returns non-JSON on errors */
   }
 
-  if (!res.ok) {
+  if (!res.ok || (data.success !== true && data.success !== "true")) {
     throw new Error(
       data.message || data.error || 'Email could not be sent. Use WhatsApp or add a Web3Forms key (see .env.example).'
     );
