@@ -50,7 +50,7 @@ const Footer = () => {
                 style={{ opacity: isLight ? 1 : 0 }}
               />
             </a>
-            <p className="font-body text-xs md:text-[13px] text-agency-text-muted mt-3">We build systems. Not just websites.</p>
+            <p className="font-body text-xs md:text-[13px] text-agency-text-muted mt-3">Where ideas meet technology.</p>
           </div>
 
           {/* Quick Links */}

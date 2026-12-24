@@ -1,37 +1,13 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import WhatsAppSelector from './WhatsAppSelector';
 
 const ProjectPreview = ({ url, liveUrl, previewSrc, title }: { url: string; liveUrl: string; previewSrc: string; title: string }) => (
-  <a
-    href={liveUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`Open ${title} live website (new tab)`}
-    className="group block rounded-item overflow-hidden transition-shadow duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A84C]"
-    style={{ background: 'hsl(var(--bg-primary))', border: '1px solid rgba(149,124,61,0.25)', boxShadow: '0 20px 45px rgba(0,0,0,0.25)' }}
-  >
-    <div className="h-10 flex items-center px-3 sm:px-4 gap-1.5 sm:gap-2" style={{ background: 'hsl(var(--bg-secondary))' }}>
-      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#FF5F56] shrink-0" />
-      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] shrink-0" />
-      <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#27C93F] shrink-0" />
-      <span className="ml-1 px-2 py-1 rounded-md flex-1 min-w-0 font-body text-[10px] sm:text-xs text-agency-text-secondary truncate" style={{ background: 'hsl(var(--bg-primary))' }}>
-        {url}
-      </span>
-      <span className="font-body font-semibold text-[10px] text-[#C9A84C] shrink-0">PREVIEW ↗</span>
-    </div>
-    <img
-      src={previewSrc}
-      alt={`Screenshot of the ${title} website homepage`}
-      width={1200}
-      height={824}
-      loading="lazy"
-      decoding="async"
-      className="block w-full h-auto transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
-    />
-    <span className="block text-center font-body text-xs py-3 text-agency-text-secondary group-hover:text-agency-text" style={{ background: 'hsl(var(--bg-secondary))' }}>
-      Open the interactive website ↗
-    </span>
+  <a href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} live website (new tab)`} className="studio-project-preview">
+    <div className="studio-browser-bar"><span className="studio-browser-dots"><i/><i/><i/></span><span>{url}</span><ArrowUpRight aria-hidden="true" size={16}/></div>
+    <img src={previewSrc} alt={`Screenshot of the ${title} website homepage`} width={1200} height={824} loading="lazy" decoding="async" />
+    <span className="studio-preview-caption">Visit live website <ArrowUpRight aria-hidden="true" size={14} /></span>
   </a>
 );
 
@@ -172,127 +148,46 @@ const projectsByCategory: Record<Category, Project[]> = {
 const Portfolio = () => {
   const sectionRef = useScrollAnimation();
   const [whatsappOpen, setWhatsappOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState('');
   const [activeCategory, setActiveCategory] = useState<Category>('featured');
-
   const projects = projectsByCategory[activeCategory];
+  const openEnquiry = (name: string) => {
+    setSelectedProject(name);
+    setWhatsappOpen(true);
+  };
 
   return (
-    <section id="portfolio" className="py-28 md:py-32" style={{ background: 'hsl(var(--bg-primary))' }}>
-      <div ref={sectionRef} className="max-w-[1100px] mx-auto px-6">
-        <div className="text-center">
-          <span className="scroll-hidden section-label mx-auto">OUR WORK</span>
-          <h2 className="scroll-hidden font-display font-bold text-fluid-h2 text-center mt-6 text-agency-text" style={{ wordSpacing: '0.04em' }}>
-            Real projects.<br />Ideas for your business.
-          </h2>
-          <p className="scroll-hidden font-body text-sm sm:text-base text-agency-text-secondary text-center max-w-[620px] mx-auto mt-5 leading-[1.8]">
-            Explore our featured work and live website demos by industry. See the design, functionality and experience we can build for your business.
-          </p>
-
+    <section id="portfolio" className="studio-section studio-work">
+      <div ref={sectionRef} className="studio-wrap">
+        <div className="studio-heading studio-heading-split">
+          <div><span className="studio-kicker">01 / SELECTED WORK</span><h2>Work that speaks<br /><em>for itself.</em></h2></div>
+          <p>Real projects, distinct brands and live demos. Explore the websites we’ve built and see what a digital experience could look like for you.</p>
         </div>
-
-        {/* Sticky Category Tabs */}
-        <div className="portfolio-tabs-sticky">
-          <div className="portfolio-tabs-grid justify-center gap-2 sm:gap-3 md:flex md:flex-wrap">
-            {categories.map((cat) => {
-              const active = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  aria-pressed={active}
-                  className="w-full md:w-auto font-body font-medium text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300"
-                  style={
-                    active
-                      ? {
-                          background: 'hsla(var(--card-bg), 0.65)',
-                          color: '#C9A84C',
-                          border: '1.5px solid #C9A84C',
-                        }
-                      : {
-                          background: 'hsla(var(--card-bg), 0.35)',
-                          color: 'hsl(var(--text-secondary))',
-                          border: '1.5px solid rgba(201,168,76,0.25)',
-                        }
-                  }
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
+        <div className="studio-work-filters" aria-label="Filter projects">
+          {categories.map(cat => <button key={cat.id} type="button" aria-pressed={activeCategory === cat.id} onClick={() => setActiveCategory(cat.id)}>{cat.label}</button>)}
+          <span className="studio-filter-count" aria-live="polite">{String(projects.length).padStart(2,'0')} PROJECTS</span>
         </div>
-
-        {projects.map((p, i) => {
-          const reversed = i % 2 === 1;
-          return (
-            <div key={`${activeCategory}-${i}`} className="mt-10 rounded-card p-6 md:p-8 lg:p-12 overflow-hidden animate-fade-slide-up" style={{
-              background: `hsla(var(--card-bg), var(--card-bg-alpha))`,
-              border: '1px solid rgba(149,124,61,0.2)',
-            }}>
-              <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center ${reversed ? 'md:grid-flow-dense' : ''}`}>
-                <div className={reversed ? 'md:col-start-2' : ''}>
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider capitalize font-body" style={{
-                    background: 'rgba(201,168,76,0.1)',
-                    border: '1px solid rgba(201,168,76,0.25)',
-                    color: '#C9A84C',
-                  }}>
-                    {p.tag.toLowerCase()}
-                  </span>
-                  <h3 className="font-display font-bold text-fluid-h3 text-agency-text mt-4">{p.name}</h3>
-                  <p className="font-body text-xs sm:text-sm text-agency-text-secondary mt-1">{p.location}</p>
-
-                  <div className="flex flex-wrap gap-3 mt-5">
-                    {p.tags.map((tag) => (
-                      <span key={tag} className="px-2 sm:px-3 py-1 rounded-full font-body text-xs" style={{
-                        background: 'hsla(var(--card-bg),0.35)',
-                        border: '1px solid rgba(149,124,61,0.2)',
-                        color: 'hsl(var(--text-secondary))',
-                        backdropFilter: 'blur(6px)',
-                      }}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <p className="font-body text-[13px] sm:text-[15px] text-agency-text-secondary leading-[1.7] mt-4 sm:mt-5 text-left">{p.desc}</p>
-
-                  <p className="font-body text-[13px] sm:text-[15px] text-agency-text-secondary leading-[1.7] mt-2">
-                    <strong>Best for:</strong> {p.bestFor}
-                  </p>
-
-                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch gap-2 sm:gap-3 mt-5 sm:mt-7">
-                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer"
-                      className="btn-gold-outline px-4 sm:px-5 py-2 sm:py-3 text-sm flex-1 whitespace-nowrap inline-flex items-center justify-center"
-                      
-                    >
-                      View Live Site →
-                    </a>
-                    <button
-                      onClick={() => setWhatsappOpen(true)}
-                      className="btn-gold px-4 sm:px-5 py-2 sm:py-3 text-sm flex-1 whitespace-nowrap inline-flex items-center justify-center"
-                      
-                    >
-                      Want something like this?
-                    </button>
-                  </div>
-                </div>
-
-                <div className={reversed ? 'md:col-start-1 md:row-start-1' : ''}>
-                  <ProjectPreview url={p.browserUrl} liveUrl={p.liveUrl} previewSrc={p.previewSrc} title={p.name} />
+        <div className="studio-work-grid" key={activeCategory}>
+          {projects.map((p,i) => (
+            <article className="studio-work-card" key={p.name}>
+              <div className="studio-project-meta"><span>{p.tag}</span><span>0{i+1}</span></div>
+              <ProjectPreview url={p.browserUrl} liveUrl={p.liveUrl} previewSrc={p.previewSrc} title={p.name}/>
+              <div className="studio-project-info">
+                <div className="studio-project-title"><div><h3>{p.name}</h3><p>{p.location}</p></div><a href={p.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.name}`} className="studio-circle-link"><ArrowUpRight size={24} aria-hidden="true" /></a></div>
+                <p className="studio-project-description">{p.desc}</p>
+                <div className="studio-tags">{p.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                <p className="studio-project-best"><strong>Best for:</strong> {p.bestFor}</p>
+                <div className="studio-project-actions">
+                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="studio-inline-link">View Live Site <ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <button type="button" className="studio-inline-link" onClick={() => openEnquiry(p.name)}>Want something like this? <ArrowUpRight size={15} aria-hidden="true" /></button>
                 </div>
               </div>
-            </div>
-          );
-        })}
-
-        <p className="scroll-hidden text-center font-body text-sm text-agency-text-muted italic mt-12">
-          Thoughtfully designed. Built around real business needs.
-        </p>
+            </article>
+          ))}
+        </div>
       </div>
-
-      <WhatsAppSelector isOpen={whatsappOpen} onClose={() => setWhatsappOpen(false)} />
+      <WhatsAppSelector isOpen={whatsappOpen} onClose={() => setWhatsappOpen(false)} prefilledMessage={selectedProject ? `Hi Vichaar Co! I saw your ${selectedProject} project and would like to discuss a similar website for my business.` : null} />
     </section>
   );
 };
-
 export default Portfolio;

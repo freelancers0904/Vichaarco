@@ -436,7 +436,7 @@ body::before {
 /* Mobile Optimizations */
 @media (max-width: 768px) {
   /* Reduce section padding on mobile */
-  section:not(.hero-section) {
+  .agency-site section:not(.hero-section) {
     padding-top: 64px !important;
     padding-bottom: 64px !important;
   }
@@ -499,7 +499,7 @@ body::before {
   }
 
   /* Optimize hero section */
-  section:first-of-type {
+  .agency-site section:first-of-type {
     min-height: auto;
   }
 }
@@ -507,7 +507,7 @@ body::before {
 /* Extra small devices */
 @media (max-width: 480px) {
   /* Tighter spacing for very small screens */
-  section {
+  .agency-site section {
     padding-top: 48px !important;
     padding-bottom: 48px !important;
   }
@@ -549,11 +549,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Skip painting offscreen sections for buttery long-page scroll */
-section:not(.hero-section) {
-  content-visibility: auto;
-  contain-intrinsic-size: 800px;
-}
+/* Main sections and preview images load progressively without reserving incorrect intrinsic heights. */
 
 /* Reduce repaints on animations */
 @media (prefers-reduced-motion: reduce) {

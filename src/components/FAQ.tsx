@@ -9,11 +9,11 @@ const faqs = [
   },
   {
     question: 'How long does it take?',
-    answer: 'Most websites go live in 5–7 days. Fast, without compromising quality — so you can start getting enquiries quickly.',
+    answer: 'A simple website may be ready in 5–7 days. More complex projects need a tailored timeline, which we agree with you before starting.',
   },
   {
     question: 'Will I get customers immediately?',
-    answer: 'You’ll start getting visibility immediately. Most clients begin receiving enquiries within a few days, depending on their business and location.',
+    answer: 'A good website makes it easier for customers to discover and contact you. Enquiries depend on your business, audience, marketing and local competition; we focus on making the experience clear and useful.',
   },
   {
     question: 'Do I need hosting/domain?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: 'What if I need help after launch?',
-    answer: 'We don’t just launch and disappear. We work with you every month to improve your online presence, manage growth, and ensure you keep getting enquiries.',
+    answer: 'We offer ongoing support options based on your project. We can discuss updates, maintenance and future improvements before launch.',
   },
   {
     question: 'Still have questions?',
@@ -39,7 +39,7 @@ const FAQ = () => {
         <div className="text-center mx-auto max-w-3xl">
           <span className="scroll-hidden section-label mx-auto">FREQUENTLY ASKED QUESTIONS</span>
           <h2 className="scroll-hidden font-display font-bold text-[28px] sm:text-[36px] md:text-[52px] text-center mt-6 leading-[1.1] tracking-normal text-agency-text">
-            Questions every business owner asks…
+            Good questions deserve clear answers.
           </h2>
           <p className="scroll-hidden font-body text-sm sm:text-base text-agency-text-secondary mt-6 leading-[1.85]">
             Still unsure? Here’s everything you need to know before getting started.
