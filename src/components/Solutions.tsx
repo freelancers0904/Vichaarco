@@ -28,13 +28,37 @@ const solutions
   },
   {
     tag: 'OUR PROMISE',
-    title: 'Quick Setup',
-    body: 'Your website goes live in 5-7 days. We work with you every month to improve rankings, generate reviews, and bring more customers on your business.',
+    title: 'Quick Setup & Support',
+    body: 'A clear launch plan, setup guidance and ongoing support options tailored to your business and project requirements.',
     glowColor: 'rgba(201,168,76,0.1)',
     hasBottomLine: true,
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+    ),
+  },
+  {
+    tag: 'DIGITAL MARKETING',
+    title: 'Social Media Management',
+    body: 'Build a consistent brand presence with content ideas, professional post designs, captions, scheduling and account management based on your goals.',
+    glowColor: 'rgba(201,168,76,0.12)',
+    hasBottomLine: true,
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>
+      </svg>
+    ),
+  },
+  {
+    tag: 'WEDDINGS & CELEBRATIONS',
+    title: 'Digital Wedding Invitations',
+    body: 'Elegant, shareable online wedding invitation cards personalized with your theme, event details, venue information and style.',
+    glowColor: 'rgba(201,168,76,0.12)',
+    hasBottomLine: true,
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
       </svg>
     ),
   },
@@ -51,17 +75,17 @@ const Solutions = () => {
         </div>
         <h2 className="scroll-hidden font-display font-bold text-[22px] sm:text-[30px] md:text-[48px] text-center mt-6 max-w-[880px] mx-auto px-2 leading-[1.2] tracking-normal" style={{ wordSpacing: '0.15em' }}>
           <span className="block text-agency-text whitespace-normal sm:whitespace-nowrap">More than a website.</span>
-          <span className="block text-agency-text whitespace-normal sm:whitespace-nowrap">A premium system that</span> 
-          <span className="block mt-2 whitespace-normal sm:whitespace-nowrap" style={{ color: '#C9A84C' }}>brings customers.</span>
+          <span className="block text-agency-text whitespace-normal sm:whitespace-nowrap">Digital experiences</span>
+          <span className="block mt-2 whitespace-normal sm:whitespace-nowrap" style={{ color: '#C9A84C' }}>made for your goals.</span>
         </h2>
         <p className="scroll-hidden font-body text-sm sm:text-base text-agency-text-secondary text-center max-w-[560px] mx-auto mt-7 leading-[1.95]">
-          We combine premium design, local visibility, and smart enquiry systems so your website starts working for your business from day one.
+          From professional websites and smart enquiry systems to social media and digital wedding invitations, we create a presence that feels like your brand.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 mt-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 md:gap-8 mt-14">
 
           {solutions.map((s, i) => (
-            <div key={i} className="scroll-hidden relative overflow-hidden glass-card p-6 md:p-9 transition-all" style={{ transitionDuration: '350ms' }}>
+            <div key={i} className={`scroll-hidden relative overflow-hidden glass-card p-6 md:p-9 transition-all lg:col-span-2 ${i === 3 ? "lg:col-start-2" : i === 4 ? "lg:col-start-4" : ""}`} style={{ transitionDuration: '350ms' }}>
               {/* Decorative glow */}
               <div className="absolute -top-10 -right-10 w-[140px] h-[140px] rounded-full pointer-events-none" style={{ background: s.glowColor, filter: 'blur(40px)' }} />
 

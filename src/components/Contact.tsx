@@ -43,7 +43,7 @@ const Contact = () => {
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [emailDelivered, setEmailDelivered] = useState(false);
+  const [handoffStarted, setHandoffStarted] = useState(false);
 
   const openWhatsAppPicker = () => {
     setWaPrefill(null);
@@ -53,15 +53,12 @@ const Contact = () => {
   const closeWhatsAppPicker = () => {
     setWhatsappOpen(false);
     setWaPrefill(null);
-    if (emailDelivered) {
-      setSubmitted(true);
-      setEmailDelivered(false);
-    }
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
+    setHandoffStarted(false);
     const phoneDigits = phone.replace(/\D/g, '');
     if (phoneDigits.length < 7 || phoneDigits.length > 15) {
       setSubmitError('Enter a valid contact number with 7 to 15 digits.');
@@ -72,12 +69,10 @@ const Contact = () => {
     setSubmitting(true);
     try {
       await submitContactForm({ fullName, businessType, email, phone, message, bodyText });
-      setEmailDelivered(true);
-      setWaPrefill(bodyText);
-      setWhatsappOpen(true);
+      setSubmitted(true);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Something went wrong.';
-      setSubmitError(msg);
+      setSubmitError(`Delivery could not be confirmed. ${msg} You can also send the prepared enquiry through WhatsApp or email.`);
       setWaPrefill(bodyText);
       setWhatsappOpen(true);
     } finally {
@@ -86,8 +81,7 @@ const Contact = () => {
   };
 
   const handleSendChoice = () => {
-    setSubmitted(true);
-    setEmailDelivered(false);
+    if (waPrefill) setHandoffStarted(true);
   };
 
   return (
@@ -96,14 +90,14 @@ const Contact = () => {
         <div className="text-center">
           <span className="scroll-hidden section-label">CONTACT</span>
           <h2 className="scroll-hidden font-display font-bold text-[28px] sm:text-[36px] md:text-[52px] text-center mt-6 leading-[1.2] tracking-normal text-agency-text" style={{ wordSpacing: '0.04em' }}>
-            Start with a website that works for your business.
+            Let's create something that works for your goals.
           </h2>
           <p className="scroll-hidden font-body text-sm sm:text-base text-agency-text-secondary text-center max-w-[500px] mx-auto mt-5">
-            Share your goals and we’ll recommend the fastest way to launch a professional website, attract enquiries, and build trust online.
+            Tell us about your website, social media or digital invitation requirements. We'll suggest the right approach for you.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-6 lg:gap-10 mt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] gap-6 lg:gap-10 mt-16">
           {/* Form */}
           <div className="scroll-hidden glass-card p-6 md:p-8 lg:p-10">
             {!submitted ? (
@@ -116,13 +110,13 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-business" className="block font-body text-xs font-medium mb-1.5 text-agency-text-secondary">Business Type</label>
+                  <label htmlFor="contact-business" className="block font-body text-xs font-medium mb-1.5 text-agency-text-secondary">Business / Project Type</label>
                   <select id="contact-business" name="businessType" required value={businessType} onChange={(e) => setBusinessType(e.target.value)} style={{ ...inputStyle, appearance: 'none' as const }}
                     onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.6)'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(201,168,76,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(149,124,61,0.2)'; e.currentTarget.style.boxShadow = 'none'; }}
                   >
                     <option value="" style={{ background: 'hsl(var(--bg-secondary))', color: 'hsl(var(--text-primary))' }}>Select your business type</option>
-                    {['Interior Designer','Gym', 'Fitness Center', 'Coaching Business', 'Local Service', 'Restaurant', 'Other'].map((o) => (
+                    {['Interior Designer', 'Gym', 'Fitness Center', 'Coaching Business', 'Local Service', 'Restaurant', 'Industrial / Manufacturing', 'Coworking', 'Wedding / Event', 'Personal Celebration', 'Other'].map((o) => (
                       <option key={o} value={o} style={{ background: 'hsl(var(--bg-secondary))', color: 'hsl(var(--text-primary))' }}>{o}</option>
                     ))}
                   </select>
@@ -143,13 +137,16 @@ const Contact = () => {
                 </div>
                 <div>
                   <label htmlFor="contact-message" className="block font-body text-xs font-medium mb-1.5 text-agency-text-secondary">Tell us about your project</label>
-                  <textarea id="contact-message" name="message" placeholder="What do you need help with?" rows={5} required value={message} onChange={(e) => setMessage(e.target.value)} style={{ ...inputStyle, resize: 'vertical' as const }}
+                  <textarea id="contact-message" name="message" placeholder="Website, social media, digital invitation, or another enquiry?" rows={5} required value={message} onChange={(e) => setMessage(e.target.value)} style={{ ...inputStyle, resize: 'vertical' as const }}
                     onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(201,168,76,0.6)'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(201,168,76,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(149,124,61,0.2)'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
+                {handoffStarted && (
+                  <p role="status" className="font-body text-sm text-agency-text-secondary">Your enquiry is ready in the app you opened. Please press Send there to complete it. We cannot confirm delivery from this page.</p>
+                )}
                 {submitError && (
-                  <p className="font-body text-sm rounded-lg px-3 py-2" style={{ background: 'rgba(220,38,38,0.12)', color: '#fecaca', border: '1px solid rgba(220,38,38,0.35)' }}>
+                  <p role="alert" className="font-body text-sm rounded-lg px-3 py-2" style={{ background: 'rgba(220,38,38,0.12)', color: '#fecaca', border: '1px solid rgba(220,38,38,0.35)' }}>
                     {submitError}
                   </p>
                 )}
@@ -160,13 +157,13 @@ const Contact = () => {
                 </button>
               </form>
             ) : (
-              <div className="flex flex-col items-center justify-center py-16">
+              <div role="status" className="flex flex-col items-center justify-center py-16">
                 <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
                   <circle cx="32" cy="32" r="30" stroke="#C9A84C" strokeWidth="2" />
                   <path d="M20 32l8 8 16-16" stroke="#C9A84C" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
                     strokeDasharray="40" className="animate-draw-line" />
                 </svg>
-                <p className="font-body font-medium text-base mt-6 text-center px-2" style={{ color: '#C9A84C' }}>Thanks! We received your message and will reply within 24 hours.</p>
+                <p className="font-body font-medium text-base mt-6 text-center px-2" style={{ color: '#C9A84C' }}>Thanks! Your enquiry was submitted successfully. We’ll get back to you soon.</p>
               </div>
             )}
           </div>

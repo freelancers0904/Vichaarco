@@ -114,7 +114,7 @@ const Hero = () => {
             backgroundClip: 'text'
           }}
         >
-          We build your website, set up your Google presence, and create a smart enquiry system — so customers can find you and contact you easily.
+          We create professional websites, smart enquiry systems, social media experiences and digital wedding invitations — helping you make a strong impression online.
         </p>
 
         {/* CTAs */}
