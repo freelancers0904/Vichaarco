@@ -28,12 +28,12 @@ const Hero = () => {
         <div className="studio-hero-art" aria-label="Featured Vichaar Co website projects">
           <div className="studio-orbit orbit-one" aria-hidden="true" />
           <div className="studio-orbit orbit-two" aria-hidden="true" />
-          <div className="hero-art-label"><span>SELECTED WORK</span><span>01 — 02</span></div>
+          <div className="hero-art-label"><span>SELECTED WORK</span></div>
           {featured.map((project, i) => (
             <a key={project.name} href={project.href} target="_blank" rel="noopener noreferrer" className={`hero-case hero-case-${i + 1}`} aria-label={`View ${project.name} website (new tab)`}>
               <div className="hero-case-top"><span><i /><i /><i /></span><span>{project.name}</span><ArrowUpRight aria-hidden="true" size={16} /></div>
               <img src={project.image} width={1200} height={824} alt={`Screenshot of the ${project.name} website`} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'} decoding="async" />
-              <div className="hero-case-bottom"><span>{project.type}</span><span className="hero-case-number">0{i + 1}</span></div>
+              <div className="hero-case-bottom"><span>{project.type}</span></div>
             </a>
           ))}
           <div className="hero-art-footer">Design that speaks before you do. <span aria-hidden="true">✦</span></div>

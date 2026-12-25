@@ -18,8 +18,8 @@ const About = () => {
         <p>You'll work directly with the people creating your project.</p>
       </div>
       <div className="studio-founders">
-        {founders.map((founder,i) => <article className="studio-founder scroll-hidden" key={founder.name}>
-          <div className="studio-founder-image"><img src={founder.photo} alt={founder.name} loading="lazy" decoding="async" width={480} height={600} /><span>0{i+1}</span></div>
+        {founders.map((founder) => <article className="studio-founder scroll-hidden" key={founder.name}>
+          <div className="studio-founder-image"><img src={founder.photo} alt={founder.name} loading="lazy" decoding="async" width={480} height={600} /></div>
           <h3>{founder.name}</h3><span className="studio-founder-role">{founder.role}</span><p>{founder.bio}</p>
         </article>)}
       </div>

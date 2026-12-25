@@ -190,9 +190,9 @@ const Portfolio = () => {
             </div>
           </aside>
           <div className="studio-work-grid" key={activeCategory}>
-            {projects.map((p,i) => (
+            {projects.map((p) => (
               <article className="studio-work-card" key={p.name}>
-                <div className="studio-project-meta"><span>{p.tag}</span><span>{String(i+1).padStart(2,'0')}</span></div>
+                <div className="studio-project-meta"><span>{p.tag}</span></div>
                 <ProjectPreview url={p.browserUrl} liveUrl={p.liveUrl} previewSrc={p.previewSrc} title={p.name}/>
                 <div className="studio-project-info">
                   <div className="studio-project-title"><div><h3>{p.name}</h3><p>{p.location}</p></div></div>
