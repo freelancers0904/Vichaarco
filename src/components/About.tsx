@@ -3,8 +3,8 @@ import MTPhoto from '../assets/MT.jpg';
 import PSPhoto from '../assets/PS.jpg';
 
 const founders = [
-  { name: 'Mahesh Tolanur', role: 'Co-Founder & Lead Developer', bio: 'Leads development and technical strategy, turning business ideas into modern, dependable websites.', photo: MTPhoto },
   { name: 'Palak Shah', role: 'Co-Founder & Product Designer', bio: 'Works on design, client communication and project delivery, helping shape the experience from idea to launch.', photo: PSPhoto },
+  { name: 'Mahesh Tolanur', role: 'Co-Founder & Lead Developer', bio: 'Leads development and technical strategy, turning business ideas into modern, dependable websites.', photo: MTPhoto },
 ];
 const About = () => {
   const ref = useScrollAnimation(0.08);
@@ -14,7 +14,7 @@ const About = () => {
       <div className="studio-about-copy scroll-hidden">
         <span className="studio-kicker">05 / THE PEOPLE</span>
         <h2>Meet the minds<br /> <em>behind Vichaar.</em></h2>
-        <p>We’re Mahesh and Palak, the two people behind Vichaar Co. We started with one simple idea: help businesses build a strong digital presence with design, technology and honest communication.</p>
+        <p>We’re Palak and Mahesh, the two people behind Vichaar Co. We started with one simple idea: help businesses build a strong digital presence with design, technology and honest communication.</p>
         <p>You'll work directly with the people creating your project.</p>
       </div>
       <div className="studio-founders">
