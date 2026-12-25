@@ -1,5 +1,6 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import WhatsAppSelector from './WhatsAppSelector';
 
 const faqs = [
@@ -9,11 +10,11 @@ const faqs = [
   },
   {
     question: 'How long does it take?',
-    answer: 'Most websites go live in 5–7 days. Fast, without compromising quality — so you can start getting enquiries quickly.',
+    answer: 'A simple website may be ready in 5–7 days. More complex projects need a tailored timeline, which we agree with you before starting.',
   },
   {
     question: 'Will I get customers immediately?',
-    answer: 'You’ll start getting visibility immediately. Most clients begin receiving enquiries within a few days, depending on their business and location.',
+    answer: 'A good website makes it easier for customers to discover and contact you. Enquiries depend on your business, audience, marketing and local competition; we focus on making the experience clear and useful.',
   },
   {
     question: 'Do I need hosting/domain?',
@@ -21,7 +22,7 @@ const faqs = [
   },
   {
     question: 'What if I need help after launch?',
-    answer: 'We don’t just launch and disappear. We work with you every month to improve your online presence, manage growth, and ensure you keep getting enquiries.',
+    answer: 'We offer ongoing support options based on your project. We can discuss updates, maintenance and future improvements before launch.',
   },
   {
     question: 'Still have questions?',
@@ -32,6 +33,7 @@ const faqs = [
 const FAQ = () => {
   const sectionRef = useScrollAnimation();
   const [whatsappOpen, setWhatsappOpen] = useState(false);
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
 
   return (
     <section id="faq" className="py-28 md:py-32" style={{ background: 'hsl(var(--bg-primary))' }}>
@@ -39,36 +41,22 @@ const FAQ = () => {
         <div className="text-center mx-auto max-w-3xl">
           <span className="scroll-hidden section-label mx-auto">FREQUENTLY ASKED QUESTIONS</span>
           <h2 className="scroll-hidden font-display font-bold text-[28px] sm:text-[36px] md:text-[52px] text-center mt-6 leading-[1.1] tracking-normal text-agency-text">
-            Questions every business owner asks…
+            Good questions deserve clear answers.
           </h2>
           <p className="scroll-hidden font-body text-sm sm:text-base text-agency-text-secondary mt-6 leading-[1.85]">
             Still unsure? Here’s everything you need to know before getting started.
           </p>
         </div>
 
-        <div className="grid gap-6 md:gap-8 mt-12 sm:grid-cols-2">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              className="scroll-hidden rounded-card border border-[rgba(201,168,76,0.18)] bg-[rgba(255,255,255,0.04)] p-6 sm:p-8 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-item bg-[#C9A84C]/15 text-[#C9A84C] font-bold text-lg">{index + 1}</span>
-                <h3 className="font-body font-semibold text-base sm:text-lg text-agency-text">{faq.question}</h3>
-              </div>
-              <p className="font-body text-sm sm:text-base text-agency-text-secondary leading-[1.8] mt-2 text-left">
-                {faq.answer}
-              </p>
-              {index === faqs.length - 1 && (
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1 mt-4 font-body font-semibold text-sm"
-                  style={{ color: '#C9A84C' }}
-                >
-                  Contact Us →
-                </a>
-              )}
-            </div>
+        <div className="studio-faq-list">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="studio-faq-item" open={openQuestion === faq.question}>
+              <summary onClick={(event) => {
+                event.preventDefault();
+                setOpenQuestion(current => current === faq.question ? null : faq.question);
+              }}>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
+              <p>{faq.answer}</p>
+            </details>
           ))}
         </div>
 

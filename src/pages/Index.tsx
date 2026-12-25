@@ -1,8 +1,6 @@
 import { lazy, Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import CustomCursor from '@/components/CustomCursor';
-import SplashScreen from '@/components/SplashScreen';
 
 const Stats = lazy(() => import('@/components/Stats'));
 const About = lazy(() => import('@/components/About'));
@@ -19,9 +17,7 @@ const ScrollProgress = lazy(() => import('@/components/ScrollProgress'));
 
 const Index = () => {
   return (
-    <>
-      <SplashScreen />
-      <CustomCursor />
+    <div className="agency-site">
       <Suspense fallback={null}>
         <ScrollProgress />
       </Suspense>
@@ -29,18 +25,18 @@ const Index = () => {
       <Hero />
       <Suspense fallback={null}>
         <Stats />
-        <About />
+        <Portfolio />
         <Solutions />
         <WhyUs />
-        <Portfolio />
         <Process />
+        <About />
         <FAQ />
         <Contact />
         <Footer />
         <WhatsAppFAB />
         <ScrollToTop />
       </Suspense>
-    </>
+    </div>
   );
 };
 

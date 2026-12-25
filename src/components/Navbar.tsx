@@ -4,11 +4,10 @@ import vichaarLogo from '@/assets/vichaar-logo-transparent.png';
 import vichaarLogoLight from '@/assets/vichaar-logo-light-mode.png';
 
 const navLinks = [
-  { label: 'About Us', href: '#about' },
-  { label: 'Solutions', href: '#solutions' },
   { label: 'Work', href: '#portfolio' },
-  // { label: 'Pricing', href: '#pricing' },
+  { label: 'Services', href: '#solutions' },
   { label: 'Process', href: '#process' },
+  { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -27,6 +26,13 @@ const Navbar = () => {
       document.documentElement.classList.add('light-mode');
     }
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next = !isLight;
@@ -75,24 +81,24 @@ const Navbar = () => {
   const handleClick = (href: string) => {
     setMenuOpen(false);
     const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: 'smooth' });
+    el?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-[1000] h-[68px] flex items-center transition-all duration-300"
+        className="studio-nav fixed top-0 left-0 right-0 z-[1000] h-[76px] flex items-center transition-all duration-300"
         style={{
           background: scrolled
-            ? (isLight ? 'rgba(245,242,238,0.92)' : 'rgba(0,16,32,0.9)')
-            : 'transparent',
+            ? (isLight ? 'rgba(248,246,240,0.96)' : 'rgba(15,15,13,0.94)')
+            : (isLight ? 'rgba(248,246,240,0.9)' : 'rgba(15,15,13,0.88)'),
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
           borderBottom: scrolled
             ? `1px solid rgba(149,124,61,${isLight ? '0.2' : '0.15'})`
             : '1px solid transparent',
         }}
       >
-        <div className="relative max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <div className="studio-nav-inner mx-auto w-full flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="relative flex flex-shrink-0 items-center" aria-label="Vichaar Co — Home">
             <img
@@ -115,7 +121,7 @@ const Navbar = () => {
           </a>
 
           {/* Center nav */}
-          <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 md:flex">
+          <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-5 lg:gap-7 lg:flex">
             {navLinks.map((link) => (
               <button
                 key={link.href}
@@ -123,7 +129,7 @@ const Navbar = () => {
                 aria-current={activeSection === link.href.slice(1) ? 'true' : undefined}
                 className="font-body font-medium text-sm transition-colors duration-200"
                 style={{
-                  color: activeSection === link.href.slice(1) ? '#C9A84C' : (isLight ? '#5A6A7A' : '#8A9BB5'),
+                  color: activeSection === link.href.slice(1) ? '#C9A84C' : (isLight ? '#524c40' : '#c1b9aa'),
                 }}
                 onMouseEnter={(e) => {
                   if (activeSection !== link.href.slice(1))
@@ -131,7 +137,7 @@ const Navbar = () => {
                 }}
                 onMouseLeave={(e) => {
                   if (activeSection !== link.href.slice(1))
-                    (e.target as HTMLElement).style.color = (isLight ? '#5A6A7A' : '#8A9BB5');
+                    (e.target as HTMLElement).style.color = (isLight ? '#524c40' : '#c1b9aa');
                 }}
               >
                 {link.label}
@@ -144,7 +150,8 @@ const Navbar = () => {
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
-              className="hidden md:flex items-center w-[52px] h-[28px] rounded-full p-[3px] transition-all duration-300"
+              aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+              className="hidden lg:flex items-center w-[52px] h-[28px] rounded-full p-[3px] transition-all duration-300"
               style={{
                 background: isLight ? '#E8E4DC' : '#001A3D',
                 border: '1px solid rgba(149,124,61,0.3)',
@@ -163,16 +170,17 @@ const Navbar = () => {
 
             <button
               onClick={() => setWhatsappOpen(true)}
-              className="btn-gold-outline desktop-whatsapp-cta text-sm px-5"
+              className="studio-button studio-button-primary studio-nav-cta desktop-whatsapp-cta"
             >
-              Chat on WhatsApp →
+              Start a project ↗
             </button>
 
             {/* Hamburger */}
             <button
-              className="relative z-[1001] flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[5px] rounded-full border px-0 py-0 md:hidden"
+              className="relative z-[1001] flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-[5px] rounded-full border px-0 py-0 lg:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Menu"
+              aria-controls="studio-mobile-menu"
               aria-expanded={menuOpen}
               style={{
                 background: 'hsl(var(--bg-secondary) / 0.84)',
@@ -191,9 +199,10 @@ const Navbar = () => {
       {/* Mobile menu */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-[999] flex flex-col items-center justify-center gap-5 px-6 py-16 text-center animate-fade-in"
+          id="studio-mobile-menu" role="navigation" aria-label="Mobile navigation"
+          className="studio-mobile-menu fixed inset-0 z-[999] flex flex-col items-center justify-center gap-5 px-6 py-16 text-center animate-fade-in"
           style={{
-            background: isLight ? 'rgba(245,242,238,0.98)' : 'rgba(0,16,32,0.98)',
+            background: isLight ? 'rgba(248,246,240,0.98)' : 'rgba(15,15,13,0.98)',
             backdropFilter: 'blur(22px)',
           }}
         >
@@ -210,6 +219,7 @@ const Navbar = () => {
           {/* Mobile theme toggle */}
           <button
             onClick={toggleTheme}
+            aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
             className="flex items-center w-[52px] h-[28px] rounded-full p-[3px] transition-all duration-300 mt-4"
             style={{
               background: isLight ? '#E8E4DC' : '#001A3D',

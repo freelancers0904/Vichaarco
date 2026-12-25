@@ -7,9 +7,13 @@ vi.mock('@/hooks/useScrollAnimation', () => ({ useScrollAnimation: () => ({ curr
 afterEach(cleanup);
 
 describe('portfolio projects', () => {
-  it('starts with two real featured projects, uses local images and links to the live sites', () => {
+  it('starts with the two real featured projects and no All Projects tab', () => {
     const { container } = render(<Portfolio />);
-    expect(screen.getByRole('button', { name: 'Featured Projects' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Featured Projects/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button', { name: /All Projects/ })).not.toBeInTheDocument();
+    expect(screen.getByText('Showing 2 of 9')).toBeInTheDocument();
+    expect(container.querySelectorAll('article')).toHaveLength(2);
+    expect(Array.from(container.querySelectorAll('article h3')).slice(0,2).map(h => h.textContent)).toEqual(['Alpha Industries', 'IPRO Coworking']);
     expect(screen.getByRole('heading', { name: 'Alpha Industries' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'IPRO Coworking' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open Alpha Industries live website/i })).toHaveAttribute('href', 'https://alpha-industries-1.vercel.app/');
@@ -22,16 +26,20 @@ describe('portfolio projects', () => {
   it('preserves all seven existing demo projects under the original filters', () => {
     const { container } = render(<Portfolio />);
     const groups = [
+      ['Featured Projects', 'Alpha Industries', 'IPRO Coworking'],
       ['Interior Design', 'Noor Interior Studio', 'Vaastu Interior Studio', 'Digital Interio'],
       ['Restaurant', 'Purna Kolhapuri Tadka'],
       ['Gym & Fitness', 'IronForge Gym', 'FitZone Pro'],
       ['Wedding & Events', 'Wedding Visuals'],
     ];
     for (const [category, ...names] of groups) {
-      fireEvent.click(screen.getByRole('button', { name: category }));
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(category) }));
       for (const name of names) expect(screen.getByRole('heading', { name })).toBeInTheDocument();
       expect(container.querySelectorAll('iframe')).toHaveLength(0);
       expect(container.querySelectorAll('img')).toHaveLength(names.length);
     }
+    fireEvent.click(screen.getByRole('button', { name: /Featured Projects/ }));
+    expect(container.querySelectorAll('article')).toHaveLength(2);
+    expect(screen.getByText('Showing 2 of 9')).toBeInTheDocument();
   });
 });
