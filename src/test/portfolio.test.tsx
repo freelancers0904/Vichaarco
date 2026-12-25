@@ -7,10 +7,12 @@ vi.mock('@/hooks/useScrollAnimation', () => ({ useScrollAnimation: () => ({ curr
 afterEach(cleanup);
 
 describe('portfolio projects', () => {
-  it('shows all nine projects with the two real featured projects first', () => {
+  it('starts with the two real featured projects and no All Projects tab', () => {
     const { container } = render(<Portfolio />);
-    expect(screen.getByRole('button', { name: /All Projects/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelectorAll('article')).toHaveLength(9);
+    expect(screen.getByRole('button', { name: /Featured Projects/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('button', { name: /All Projects/ })).not.toBeInTheDocument();
+    expect(screen.getByText('Showing 2 of 9')).toBeInTheDocument();
+    expect(container.querySelectorAll('article')).toHaveLength(2);
     expect(Array.from(container.querySelectorAll('article h3')).slice(0,2).map(h => h.textContent)).toEqual(['Alpha Industries', 'IPRO Coworking']);
     expect(screen.getByRole('heading', { name: 'Alpha Industries' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'IPRO Coworking' })).toBeInTheDocument();
@@ -36,8 +38,8 @@ describe('portfolio projects', () => {
       expect(container.querySelectorAll('iframe')).toHaveLength(0);
       expect(container.querySelectorAll('img')).toHaveLength(names.length);
     }
-    fireEvent.click(screen.getByRole('button', { name: /All Projects/ }));
-    expect(container.querySelectorAll('article')).toHaveLength(9);
-    expect(screen.getByText('Showing 9 of 9')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Featured Projects/ }));
+    expect(container.querySelectorAll('article')).toHaveLength(2);
+    expect(screen.getByText('Showing 2 of 9')).toBeInTheDocument();
   });
 });

@@ -33,6 +33,7 @@ const faqs = [
 const FAQ = () => {
   const sectionRef = useScrollAnimation();
   const [whatsappOpen, setWhatsappOpen] = useState(false);
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
 
   return (
     <section id="faq" className="py-28 md:py-32" style={{ background: 'hsl(var(--bg-primary))' }}>
@@ -49,8 +50,11 @@ const FAQ = () => {
 
         <div className="studio-faq-list">
           {faqs.map((faq) => (
-            <details key={faq.question} className="studio-faq-item">
-              <summary>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
+            <details key={faq.question} className="studio-faq-item" open={openQuestion === faq.question}>
+              <summary onClick={(event) => {
+                event.preventDefault();
+                setOpenQuestion(current => current === faq.question ? null : faq.question);
+              }}>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
               <p>{faq.answer}</p>
             </details>
           ))}

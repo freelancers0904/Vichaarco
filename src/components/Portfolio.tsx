@@ -25,10 +25,7 @@ type Project = {
 
 type Category = 'featured' | 'interior' | 'restaurant' | 'gym' | 'wedding';
 
-type Filter = 'all' | Category;
-
-const categories: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All Projects' },
+const categories: { id: Category; label: string }[] = [
   { id: 'featured', label: 'Featured Projects' },
   { id: 'interior', label: 'Interior Design' },
   { id: 'restaurant', label: 'Restaurant' },
@@ -148,16 +145,16 @@ const projectsByCategory: Record<Category, Project[]> = {
   ],
 };
 
-const allProjects = Object.values(projectsByCategory).flat();
+const totalProjects = Object.values(projectsByCategory).reduce((total, group) => total + group.length, 0);
 
 const Portfolio = () => {
   const sectionRef = useScrollAnimation();
   const [whatsappOpen, setWhatsappOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState('');
-  const [activeCategory, setActiveCategory] = useState<Filter>('all');
+  const [activeCategory, setActiveCategory] = useState<Category>('featured');
   const layoutRef = useRef<HTMLDivElement>(null);
-  const projects = activeCategory === 'all' ? allProjects : projectsByCategory[activeCategory];
-  const selectCategory = (category: Filter) => {
+  const projects = projectsByCategory[activeCategory];
+  const selectCategory = (category: Category) => {
     if (category === activeCategory) return;
     const layout = layoutRef.current;
     if (layout && window.scrollY > 0 && layout.getBoundingClientRect().top < 84) {
@@ -176,18 +173,18 @@ const Portfolio = () => {
       <div ref={sectionRef} className="studio-wrap">
         <div className="studio-heading studio-heading-split">
           <div><span className="studio-kicker">01 / SELECTED WORK</span><h2>Work that speaks<br /><em>for itself.</em></h2></div>
-          <p>Real projects, distinct brands and live demos. Explore the websites we’ve built and see what a digital experience could look like for you.</p>
+          <p>Explore our two featured websites, then browse seven live demos across four industries. Choose a category to discover more of our work.</p>
         </div>
         <div className="studio-work-layout" ref={layoutRef}>
           <aside className="studio-work-filters" aria-label="Filter projects">
             <div className="studio-filter-heading">
               <span className="studio-small-label studio-filter-desktop-title">Explore by industry</span><span className="studio-small-label studio-filter-mobile-title">Swipe categories →</span>
-              <span className="studio-filter-count" aria-live="polite">Showing {projects.length} of {allProjects.length}</span>
+              <span className="studio-filter-count" aria-live="polite">Showing {projects.length} of {totalProjects}</span>
             </div>
             <div className="studio-filter-options">
               {categories.map(cat => (
                 <button key={cat.id} type="button" aria-pressed={activeCategory === cat.id} onClick={() => selectCategory(cat.id)}>
-                  <span>{cat.label}</span><span className="studio-category-number">{cat.id === 'all' ? allProjects.length : projectsByCategory[cat.id].length}</span>
+                  <span>{cat.label}</span><span className="studio-category-number">{projectsByCategory[cat.id].length}</span>
                 </button>
               ))}
             </div>

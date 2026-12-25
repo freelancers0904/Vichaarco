@@ -13,7 +13,7 @@ const About = () => {
     <div ref={ref} className="studio-wrap studio-about-layout">
       <div className="studio-about-copy scroll-hidden">
         <span className="studio-kicker">05 / THE PEOPLE</span>
-        <h2>Meet the minds<br /> <em>behind Vichaar.</em></h2>
+        <h2>Meet the minds<br /> <em>behind Vichaar Co.</em></h2>
         <p>We’re Palak and Mahesh, the two people behind Vichaar Co. We started with one simple idea: help businesses build a strong digital presence with design, technology and honest communication.</p>
         <p>You'll work directly with the people creating your project.</p>
       </div>
