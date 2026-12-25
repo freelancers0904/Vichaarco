@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import WhatsAppSelector from './WhatsAppSelector';
 
 const featured = [
-  { name: 'IPRO Coworking', type: 'Hospitality & workspace', image: '/project-previews/ipro.webp', href: 'https://ipro-coworking.vercel.app/' },
+  { name: 'IPRO Coworking', type: 'Coworking & workspace', image: '/project-previews/ipro.webp', href: 'https://ipro-coworking.vercel.app/' },
   { name: 'Alpha Industries', type: 'Industrial & engineering', image: '/project-previews/alpha.webp', href: 'https://alpha-industries-1.vercel.app/' },
 ];
 
@@ -17,7 +17,7 @@ const Hero = () => {
         <div className="studio-hero-copy">
           <div className="studio-kicker studio-hero-kicker"><span className="studio-kicker-dot" /> Independent digital studio <span className="studio-kicker-sep" /> India</div>
           <h1 id="studio-hero-title" className="studio-hero-title">Make your<br className="hero-desktop-break" /> first impression<br className="hero-desktop-break" /> <em>unforgettable.</em></h1>
-          <p className="studio-hero-text">We design digital experiences that make businesses stand out: premium websites, social media management and personal digital invitations.</p>
+          <p className="studio-hero-text">Premium websites, social media management and digital invitations, designed to help your business stand out.</p>
           <div className="studio-hero-actions">
             <a className="studio-button studio-button-primary" href="#portfolio">Explore our work <ArrowDownRight size={19} aria-hidden="true" /></a>
             <button type="button" className="studio-button studio-button-ghost" onClick={() => setWhatsappOpen(true)}>Let's talk <ArrowUpRight size={18} aria-hidden="true" /></button>

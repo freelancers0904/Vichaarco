@@ -1,5 +1,6 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import WhatsAppSelector from './WhatsAppSelector';
 
 const faqs = [
@@ -46,29 +47,12 @@ const FAQ = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 md:gap-8 mt-12 sm:grid-cols-2">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              className="scroll-hidden rounded-card border border-[rgba(201,168,76,0.18)] bg-[rgba(255,255,255,0.04)] p-6 sm:p-8 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-item bg-[#C9A84C]/15 text-[#C9A84C] font-bold text-lg">{index + 1}</span>
-                <h3 className="font-body font-semibold text-base sm:text-lg text-agency-text">{faq.question}</h3>
-              </div>
-              <p className="font-body text-sm sm:text-base text-agency-text-secondary leading-[1.8] mt-2 text-left">
-                {faq.answer}
-              </p>
-              {index === faqs.length - 1 && (
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1 mt-4 font-body font-semibold text-sm"
-                  style={{ color: '#C9A84C' }}
-                >
-                  Contact Us →
-                </a>
-              )}
-            </div>
+        <div className="studio-faq-list">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="studio-faq-item">
+              <summary>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
+              <p>{faq.answer}</p>
+            </details>
           ))}
         </div>
 

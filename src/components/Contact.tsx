@@ -27,7 +27,7 @@ const inputStyle = {
   width: '100%',
   outline: 'none',
   transition: 'all 0.2s',
-  fontFamily: 'Inter, sans-serif',
+  fontFamily: 'Manrope, sans-serif',
   fontSize: 15,
 };
 
