@@ -23,7 +23,7 @@ type Project = {
   previewSrc: string;
 };
 
-type Category = 'featured' | 'interior' | 'restaurant' | 'gym' | 'wedding';
+type Category = 'featured' | 'interior' | 'restaurant' | 'gym' | 'wedding' | 'invitations';
 
 const categories: { id: Category; label: string }[] = [
   { id: 'featured', label: 'Featured Projects' },
@@ -31,6 +31,7 @@ const categories: { id: Category; label: string }[] = [
   { id: 'restaurant', label: 'Restaurant' },
   { id: 'gym', label: 'Gym & Fitness' },
   { id: 'wedding', label: 'Wedding & Events' },
+  { id: 'invitations', label: 'Wedding Invitations' },
 ];
 
 const projectsByCategory: Record<Category, Project[]> = {
@@ -143,6 +144,30 @@ const projectsByCategory: Record<Category, Project[]> = {
       previewSrc: '/project-previews/wedding.webp',
     },
   ],
+  invitations: [
+    {
+      tag: 'DEMO INVITATION · INTERACTIVE WEDDING CARD',
+      name: 'Diya Wedding Invitation',
+      location: 'Digital wedding invitation · Fictional couple',
+      tags: ['Interactive Diya', 'Wedding Timeline', 'Photo Gallery', 'Scratch-to-Reveal Date', 'Music & Demo RSVP'],
+      desc: 'A magical wedding invitation that lights up a royal palace, reveals the couple’s names and wedding date, and leads guests through a photo album and golden ceremony timeline.',
+      bestFor: 'Couples, Families, Wedding Planners',
+      liveUrl: 'https://wedding-invitation-diya.vercel.app/',
+      browserUrl: 'wedding-invitation-diya.vercel.app',
+      previewSrc: '/project-previews/diya-invitation.webp',
+    },
+    {
+      tag: 'DEMO INVITATION · ROYAL WEDDING CARD',
+      name: 'Royal Wedding Invitation',
+      location: 'Digital wedding invitation · Fictional couple',
+      tags: ['Royal Illustrated Cover', 'Save the Date', 'Photo Gallery', 'Wedding Countdown', 'Music & Demo RSVP'],
+      desc: 'An elegant palace-inspired digital card with a royal opening, family introductions, ceremony details, pre-wedding photos and a personalised wedding countdown.',
+      bestFor: 'Couples, Families, Wedding Planners',
+      liveUrl: 'https://wedding-invitation-seven-eta-56.vercel.app/',
+      browserUrl: 'wedding-invitation-seven-eta-56.vercel.app',
+      previewSrc: '/project-previews/royal-invitation.webp',
+    },
+  ],
 };
 
 const totalProjects = Object.values(projectsByCategory).reduce((total, group) => total + group.length, 0);
@@ -173,12 +198,12 @@ const Portfolio = () => {
       <div ref={sectionRef} className="studio-wrap">
         <div className="studio-heading studio-heading-split">
           <div><span className="studio-kicker">01 / SELECTED WORK</span><h2>Work that speaks<br /><em>for itself.</em></h2></div>
-          <p>Explore our two featured websites, then browse seven live demos across four industries. Choose a category to discover more of our work.</p>
+          <p>Explore our two featured websites, then browse nine live demos, including digital wedding invitations. Choose a category to discover more of our work.</p>
         </div>
         <div className="studio-work-layout" ref={layoutRef}>
           <aside className="studio-work-filters" aria-label="Filter projects">
             <div className="studio-filter-heading">
-              <span className="studio-small-label studio-filter-desktop-title">Explore by industry</span><span className="studio-small-label studio-filter-mobile-title">Swipe categories →</span>
+              <span className="studio-small-label studio-filter-desktop-title">Explore by category</span><span className="studio-small-label studio-filter-mobile-title">Swipe categories →</span>
               <span className="studio-filter-count" aria-live="polite">Showing {projects.length} of {totalProjects}</span>
             </div>
             <div className="studio-filter-options">
@@ -216,7 +241,7 @@ const Portfolio = () => {
           <a className="studio-button studio-button-primary" href="#contact">Discuss your project <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
-      <WhatsAppSelector isOpen={whatsappOpen} onClose={() => setWhatsappOpen(false)} prefilledMessage={selectedProject ? `Hi Vichaar Co! I saw your ${selectedProject} project and would like to discuss a similar website for my business.` : null} />
+      <WhatsAppSelector isOpen={whatsappOpen} onClose={() => setWhatsappOpen(false)} prefilledMessage={selectedProject ? `Hi Vichaar Co! I saw your ${selectedProject} project and would like to discuss a similar ${activeCategory === 'invitations' ? 'digital wedding invitation.' : 'website for my business.'}` : null} />
     </section>
   );
 };

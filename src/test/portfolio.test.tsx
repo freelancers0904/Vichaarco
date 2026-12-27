@@ -11,7 +11,7 @@ describe('portfolio projects', () => {
     const { container } = render(<Portfolio />);
     expect(screen.getByRole('button', { name: /Featured Projects/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByRole('button', { name: /All Projects/ })).not.toBeInTheDocument();
-    expect(screen.getByText('Showing 2 of 9')).toBeInTheDocument();
+    expect(screen.getByText('Showing 2 of 11')).toBeInTheDocument();
     expect(container.querySelectorAll('article')).toHaveLength(2);
     expect(Array.from(container.querySelectorAll('article h3')).slice(0,2).map(h => h.textContent)).toEqual(['Alpha Industries', 'IPRO Coworking']);
     expect(screen.getByRole('heading', { name: 'Alpha Industries' })).toBeInTheDocument();
@@ -23,7 +23,7 @@ describe('portfolio projects', () => {
     expect(screen.queryByText('98')).not.toBeInTheDocument();
   });
 
-  it('preserves all seven existing demo projects under the original filters', () => {
+  it('preserves all seven existing demos and adds two wedding invitation demos', () => {
     const { container } = render(<Portfolio />);
     const groups = [
       ['Featured Projects', 'Alpha Industries', 'IPRO Coworking'],
@@ -31,6 +31,7 @@ describe('portfolio projects', () => {
       ['Restaurant', 'Purna Kolhapuri Tadka'],
       ['Gym & Fitness', 'IronForge Gym', 'FitZone Pro'],
       ['Wedding & Events', 'Wedding Visuals'],
+      ['Wedding Invitations', 'Diya Wedding Invitation', 'Royal Wedding Invitation'],
     ];
     for (const [category, ...names] of groups) {
       fireEvent.click(screen.getByRole('button', { name: new RegExp(category) }));
@@ -40,6 +41,15 @@ describe('portfolio projects', () => {
     }
     fireEvent.click(screen.getByRole('button', { name: /Featured Projects/ }));
     expect(container.querySelectorAll('article')).toHaveLength(2);
-    expect(screen.getByText('Showing 2 of 9')).toBeInTheDocument();
+    expect(screen.getByText('Showing 2 of 11')).toBeInTheDocument();
+  });
+
+  it('links each wedding invitation card to its verified production deployment', () => {
+    const { container } = render(<Portfolio />);
+    fireEvent.click(screen.getByRole('button', { name: /Wedding Invitations/ }));
+    expect(screen.getByText('Showing 2 of 11')).toBeInTheDocument();
+    expect(container.querySelectorAll('article')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: /Open Diya Wedding Invitation live website/i })).toHaveAttribute('href', 'https://wedding-invitation-diya.vercel.app/');
+    expect(screen.getByRole('link', { name: /Open Royal Wedding Invitation live website/i })).toHaveAttribute('href', 'https://wedding-invitation-seven-eta-56.vercel.app/');
   });
 });
