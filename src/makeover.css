@@ -477,12 +477,15 @@ body { overflow-x: clip; }
   .studio-service-card .studio-tags { margin-bottom: 12px; }
   .studio-service-card .studio-icon { height: 40px; width: 40px; }
   .studio-why-grid, .studio-about-layout { gap: 20px; }
-  .studio-founders { grid-template-columns: 1fr; gap: 16px; }
-  .studio-founder { display: grid; grid-template-columns: minmax(94px, 34%) minmax(0,1fr); grid-template-rows: min-content min-content 1fr; gap: 4px 12px; align-content: start; align-items: start; }
-  .studio-founder-image { grid-row: 1/4; }
-  .studio-founder h3 { font-size: 20px; margin: 0; }
-  .studio-founder-role { font-size: 11px; margin-top: 0; }
-  .studio-founder p { font-size: 13px; line-height: 1.55; margin-top: 0; }
+  .studio-founders { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; align-items: start; }
+  .studio-founder { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .studio-founder-image { width: 100%; aspect-ratio: 4/5; }
+  .studio-founder h3 { font-size: clamp(16px,4.5vw,22px); margin: 0; overflow-wrap: break-word; }
+  .studio-founder-role { font-size: 11px; line-height: 1.45; margin-top: 0; }
+  .studio-founder p { font-size: 13px; line-height: 1.55; margin-top: 0; overflow-wrap: break-word; }
+  @supports (grid-template-rows: subgrid) {
+    .studio-founder { display: grid; grid-column: auto; grid-row: span 4; grid-template-columns: minmax(0,1fr); grid-template-rows: subgrid; row-gap: 8px; align-items: start; }
+  }
   .studio-faq-list { grid-template-columns: 1fr; gap: 8px; margin-top: 22px; }
   .studio-faq-item { padding-inline: 13px; }
   .studio-faq-item summary { font-size: 14px; min-height: 56px; }
