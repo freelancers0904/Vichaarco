@@ -3,8 +3,8 @@ import MTPhoto from '../assets/MT.jpg';
 import PSPhoto from '../assets/PS.jpg';
 
 const founders = [
-  { name: 'Palak Shah', role: 'Co-Founder & Product Designer', bio: 'Leads creative direction, product design and user experience at Vichaar Co. Collaborates on project vision and brings ideas to life through thoughtful visuals and intuitive digital experiences.', photo: PSPhoto },
   { name: 'Mahesh Tolanur', role: 'Co-Founder & Lead Developer', bio: 'Leads client relationships, business development and technical direction at Vichaar Co. Collaborates with clients to understand their vision and brings ideas to life through modern, reliable digital solutions.', photo: MTPhoto },
+  { name: 'Palak Shah', role: 'Co-Founder & Product Designer', bio: 'Leads creative direction, product design and user experience at Vichaar Co. Collaborates on project vision and brings ideas to life through thoughtful visuals and intuitive digital experiences.', photo: PSPhoto },
 ];
 const About = () => {
   const ref = useScrollAnimation(0.08);
