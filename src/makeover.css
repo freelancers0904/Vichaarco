@@ -505,3 +505,136 @@ body { overflow-x: clip; }
 
 .studio-filter-mobile-title { display: none; }
 @media (max-width: 900px) { .studio-filter-desktop-title { display: none; } .studio-filter-mobile-title { display: inline; } }
+
+/* Editorial chapter rhythm — each major section owns its own canvas.
+   Scoped palettes retain the original components, project navigation and interactions. */
+.agency-site .studio-proof {
+  --studio-surface: #24211a;
+  --studio-line: #4d4533;
+  background: var(--studio-surface);
+}
+.agency-site :is(.studio-work,.studio-services,.studio-why,.studio-process,.studio-about,#faq,#contact) {
+  border-top: 1px solid var(--studio-line);
+  border-bottom: 0;
+}
+.agency-site .studio-work {
+  --studio-bg: #111310;
+  --studio-surface: #1d201b;
+  --studio-line: #3c4036;
+  background: var(--studio-bg);
+}
+.agency-site .studio-services,
+.agency-site .studio-about {
+  --studio-bg: #fffbf2;
+  --studio-surface: #f2eadb;
+  --studio-surface-2: #e8deca;
+  --studio-text: #252219;
+  --studio-muted: #5b5446;
+  --studio-subtle: #6b6050;
+  --studio-gold: #79581b;
+  --studio-line: #d0c0a4;
+  color: var(--studio-text);
+  background: var(--studio-surface);
+}
+.agency-site .studio-services {
+  background: #e9dfcc;
+  --studio-surface-2: #e0d3ba;
+}
+.agency-site .studio-services .studio-service-card {
+  box-shadow: 0 8px 24px rgba(75,55,23,.045);
+}
+.agency-site .studio-services .studio-icon { background: #f1e6cf; }
+.agency-site .studio-why {
+  --studio-bg: #151713;
+  --studio-line: #44463a;
+  background: var(--studio-bg);
+}
+.agency-site .studio-process {
+  --studio-bg: #1d1b15;
+  --studio-surface: #2c281e;
+  --studio-line: #4f4635;
+  background: var(--studio-surface);
+}
+.agency-site .studio-about {
+  background: #f5eee0;
+}
+.agency-site .studio-about .studio-founder-image {
+  box-shadow: 0 12px 30px rgba(68,51,24,.09);
+}
+.agency-site #faq {
+  --studio-bg: #141612;
+  --studio-surface: #1d211a;
+  --studio-line: #424637;
+  background: var(--studio-surface) !important;
+}
+.agency-site #contact {
+  --studio-bg: #2b261b;
+  --studio-surface: #171914;
+  --studio-line: #504735;
+  background: radial-gradient(ellipse at 50% 0%, #3b3221 0%, #28241a 65%) !important;
+}
+.agency-site :is(.studio-work,.studio-services,.studio-why,.studio-process,.studio-about) .studio-kicker {
+  gap: 11px;
+}
+.agency-site :is(.studio-work,.studio-services,.studio-why,.studio-process,.studio-about) .studio-kicker::before {
+  content: '';
+  width: 29px;
+  height: 1px;
+  background: var(--studio-gold);
+  flex: 0 0 auto;
+}
+.agency-site footer {
+  border-top: 1px solid var(--studio-line) !important;
+}
+
+/* Light theme still has visible, warm-toned chapter changes without becoming dark. */
+.light-mode .agency-site .studio-proof {
+  --studio-surface: #e2d7c1;
+  --studio-line: #c9b696;
+}
+.light-mode .agency-site .studio-work {
+  --studio-bg: #faf8f0;
+  --studio-surface: #eee9dd;
+  --studio-line: #d6cbb7;
+}
+.light-mode .agency-site .studio-services {
+  background: #e9dfcc;
+}
+.light-mode .agency-site .studio-why {
+  --studio-bg: #fcf9f1;
+  --studio-line: #d8cdb9;
+}
+.light-mode .agency-site .studio-process {
+  --studio-bg: #fffaf0;
+  --studio-surface: #e6d9c2;
+  --studio-line: #cbbb9c;
+}
+.light-mode .agency-site .studio-about {
+  background: #fbf7ed;
+}
+.light-mode .agency-site #faq {
+  --studio-bg: #fbf6eb;
+  --studio-surface: #ebe1cd;
+  --studio-line: #cdbd9f;
+}
+.light-mode .agency-site #contact {
+  --studio-bg: #faf7ef;
+  --studio-surface: #f0e8d7;
+  --studio-line: #d5c7ad;
+  background: radial-gradient(ellipse at 50% 0%, #f9f3e5 0%, #faf7ef 75%) !important;
+}
+@media (max-width: 768px) {
+  .agency-site section.studio-section,
+  .agency-site #faq, .agency-site #contact {
+    padding-block: 54px !important;
+  }
+}
+@media (max-width: 600px) {
+  .agency-site :is(.studio-work,.studio-services,.studio-why,.studio-process,.studio-about) .studio-kicker::before {
+    width: 22px;
+  }
+  .agency-site section.studio-section,
+  .agency-site #faq, .agency-site #contact {
+    padding-block: 50px !important;
+  }
+}
